@@ -1,0 +1,127 @@
+/* Horizon theme */
+:root {
+  color-scheme: light;
+  --horizon-ink: #1a1a1a;
+  --horizon-text: #333;
+  --horizon-muted: #6b6b6b;
+  --horizon-accent: #39776b;
+  --horizon-line: #e5e5e5;
+  --horizon-paper: #fff;
+  --horizon-width: 1440px;
+  --horizon-gutter: clamp(20px, 5vw, 80px);
+  font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--horizon-text); background: var(--horizon-paper); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.horizon-announcement { min-height: 34px; display: grid; place-items: center; padding: 7px 16px; background: #f5f5f5; color: #333; font-size: 11px; letter-spacing: .04em; }
+
+/* Header */
+.horizon-header { background: #fff; }
+.horizon-header__inner { max-width: calc(var(--horizon-width) + var(--horizon-gutter) * 2); height: 66px; margin: 0 auto; padding: 0 var(--horizon-gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.horizon-header__left { display: flex; align-items: center; gap: 20px; }
+.horizon-header__brand { font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--horizon-ink); }
+.horizon-header__nav { display: flex; align-items: center; gap: 20px; }
+.horizon-header__nav a { font-size: 14px; color: #444; }
+.horizon-header__nav a:hover { color: var(--horizon-ink); }
+.horizon-header__actions { display: flex; align-items: center; gap: 22px; }
+.horizon-header__actions a { display: grid; place-items: center; color: var(--horizon-ink); }
+.horizon-header__actions a:hover { opacity: .65; }
+.horizon-header__actions svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hero */
+.horizon-hero { position: relative; height: var(--hero-height, 520px); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; overflow: hidden; isolation: isolate; background: #5b6770; }
+.horizon-hero__art, .horizon-hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.horizon-hero__art { z-index: -2; object-fit: cover; object-position: center; }
+.horizon-hero__shade { z-index: -1; background: linear-gradient(to bottom, rgb(0 0 0 / 0%) 55%, rgb(0 0 0 / 12%)); }
+.horizon-hero__content { width: min(900px, 100%); padding: 0 24px 72px; display: flex; flex-direction: column; align-items: center; color: #fff; text-align: center; }
+.horizon-hero__eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.horizon-hero h1 { margin: 0; font-size: clamp(36px, 4.4vw, 60px); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; }
+.horizon-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; margin-top: 22px; padding: 0 24px; border: 1px solid rgb(255 255 255 / 80%); border-radius: 12px; background: rgb(255 255 255 / 6%); color: #fff; font-size: 14px; font-weight: 500; backdrop-filter: blur(3px); transition: background .2s, color .2s; }
+.horizon-button:hover { background: #fff; color: var(--horizon-ink); }
+
+/* Featured products */
+.horizon-products { max-width: calc(var(--horizon-width) + var(--horizon-gutter) * 2); margin: 0 auto; padding: 56px var(--horizon-gutter) 64px; }
+.horizon-products__heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.horizon-products h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--horizon-text); }
+.horizon-products__heading > a { font-size: 14px; color: #555; }
+.horizon-products__heading > a:hover { color: var(--horizon-ink); text-decoration: underline; text-underline-offset: 3px; }
+.horizon-products__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 12px; }
+.horizon-product { min-width: 0; display: block; }
+.horizon-product__image { aspect-ratio: 4 / 5; overflow: hidden; background: #f0efed; }
+.horizon-product__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.horizon-product__details { display: grid; gap: 4px; padding-top: 10px; line-height: 1.35; }
+.horizon-product__details span:first-child { font-size: 14px; color: #3a3a3a; }
+.horizon-product__details span:last-child { font-size: 13px; color: #1f1f1f; }
+.horizon-products__empty { grid-column: 1 / -1; padding: 48px 20px; background: #f7f7f7; color: var(--horizon-muted); text-align: center; font-size: 14px; }
+
+.horizon-image-text { max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(24px, 6vw, 84px); }
+.horizon-image-text--text-first .horizon-image-text__media { order: 2; }
+.horizon-image-text__media { min-height: 280px; overflow: hidden; background: #f1f2ef; }
+.horizon-image-text__media img { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.horizon-image-text__content h2 { margin: 0 0 14px; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.04em; }
+.horizon-image-text__content p { color: var(--horizon-muted); font-size: 14px; line-height: 1.7; }
+.horizon-image-text__content .horizon-button { background: var(--horizon-accent); color: #fff; }
+
+.horizon-columns, .horizon-testimonials, .horizon-gallery { max-width: 1500px; margin: 0 auto; padding: 56px clamp(20px, 4.3vw, 68px) 72px; }
+.horizon-columns > h2, .horizon-testimonials > h2, .horizon-gallery > h2 { margin: 0 0 24px; font-size: clamp(23px, 2.5vw, 31px); letter-spacing: -.04em; }
+.horizon-columns__grid { display: grid; grid-template-columns: repeat(var(--column-count, 3), minmax(0, 1fr)); gap: 20px; }
+.horizon-columns__item { padding: 20px; background: #f7f8f6; }
+.horizon-columns__item img { width: 100%; max-height: 220px; object-fit: cover; }
+.horizon-columns__item h3 { margin: 16px 0 8px; font-size: 16px; }
+.horizon-columns__item p, .horizon-testimonials__item blockquote { color: var(--horizon-muted); font-size: 13px; line-height: 1.7; }
+
+.horizon-testimonials__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.horizon-testimonials__item { margin: 0; padding: 24px; border: 1px solid var(--horizon-line); border-radius: 8px; }
+.horizon-testimonials__item blockquote { margin: 0 0 20px; }
+.horizon-testimonials__item figcaption { display: grid; gap: 4px; font-size: 12px; }
+.horizon-testimonials__item figcaption span { color: var(--horizon-muted); }
+
+.horizon-gallery__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.horizon-gallery__item, .horizon-gallery__placeholder { position: relative; min-height: 180px; overflow: hidden; background: #f1f2ef; }
+.horizon-gallery__item img, .horizon-gallery__placeholder img { display: block; width: 100%; height: 100%; min-height: 180px; object-fit: cover; }
+.horizon-gallery__item span { position: absolute; inset: auto 0 0; padding: 24px 12px 12px; color: #fff; font-size: 12px; background: linear-gradient(transparent, rgb(0 0 0 / 55%)); }
+
+/* Footer: newsletter + bottom bar */
+.horizon-footer { background: #fff; }
+.horizon-footer__inner { max-width: calc(var(--horizon-width) + var(--horizon-gutter) * 2); margin: 0 auto; padding: 0 var(--horizon-gutter) 40px; }
+.horizon-club { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 48px 0 52px; border-top: 1px solid var(--horizon-line); }
+.horizon-club__text h2 { margin: 0 0 18px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; color: var(--horizon-text); }
+.horizon-club__text p { margin: 0; font-size: 14px; color: #444; }
+.horizon-club__form { position: relative; display: flex; align-items: center; height: 60px; border: 1px solid var(--horizon-line); border-radius: 6px; background: #fff; }
+.horizon-club__form:focus-within { border-color: #8a8a8a; }
+.horizon-club__form input { flex: 1; height: 100%; padding: 0 56px 0 28px; border: 0; border-radius: 6px; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--horizon-text); }
+.horizon-club__form input::placeholder { color: #6b6b6b; }
+.horizon-club__form button { position: absolute; right: 12px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; background: transparent; color: var(--horizon-ink); cursor: pointer; }
+.horizon-club__form svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.horizon-footer__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--horizon-ink); }
+.horizon-footer__bar small { font-size: 12px; color: #444; }
+.horizon-social { display: flex; align-items: center; gap: 18px; }
+.horizon-social a { display: grid; place-items: center; color: #3a3a3a; }
+.horizon-social a:hover { color: #000; }
+.horizon-social svg { width: 20px; height: 20px; fill: currentColor; }
+.horizon-social svg.stroke { fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+@media (max-width: 960px) {
+  .horizon-products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .horizon-header__inner { height: 58px; }
+  .horizon-header__actions { gap: 16px; }
+  .horizon-hero { height: max(340px, calc(var(--hero-height, 520px) * .75)); }
+  .horizon-hero__art { object-position: 50% center; }
+  .horizon-hero__content { padding-bottom: 44px; }
+  .horizon-button { min-height: 46px; margin-top: 16px; }
+  .horizon-products { padding-top: 40px; padding-bottom: 40px; }
+  .horizon-club { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
+  .horizon-footer__bar { flex-direction: column; align-items: flex-start; }
+  .horizon-image-text { grid-template-columns: 1fr; gap: 22px; padding-top: 40px; padding-bottom: 40px; }
+  .horizon-image-text--text-first .horizon-image-text__media { order: 0; }
+  .horizon-columns__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .horizon-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

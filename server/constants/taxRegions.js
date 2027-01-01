@@ -1,0 +1,17 @@
+module.exports = Object.freeze([
+  "pk",
+  "au",
+  "ca",
+  "eu",
+  "hk",
+  "il",
+  "jp",
+  "my",
+  "nz",
+  "no",
+  "sg",
+  "kr",
+  "ch",
+  "ae",
+  "gb",
+]);

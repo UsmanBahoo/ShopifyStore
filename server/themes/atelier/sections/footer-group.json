@@ -1,0 +1,8 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": { "type": "footer", "settings": { "brand_name": "Atelier", "news_heading": "Sign up for our newsletter" } }
+  },
+  "order": ["footer"]
+}

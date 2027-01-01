@@ -1,0 +1,17 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_name": "Tinker",
+        "show_newsletter": true,
+        "news_heading": "Join our Newsletter — Get Updates, Offers and Invites."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

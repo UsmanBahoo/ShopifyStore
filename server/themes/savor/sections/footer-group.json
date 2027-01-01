@@ -1,0 +1,14 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_name": "Savor",
+        "news_heading": "We send tasty emails"
+      }
+    }
+  },
+  "order": ["footer"]
+}

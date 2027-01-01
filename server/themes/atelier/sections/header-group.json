@@ -1,0 +1,18 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": { "logo_text": "ATELIER" },
+      "blocks": {
+        "menu_1": { "type": "menu_link", "settings": { "label": "New in", "url": "/collections/all" } },
+        "menu_2": { "type": "menu_link", "settings": { "label": "Bags", "url": "/collections/all" } },
+        "menu_3": { "type": "menu_link", "settings": { "label": "Shoes", "url": "/collections/all" } },
+        "menu_4": { "type": "menu_link", "settings": { "label": "Accessories", "url": "/collections/all" } }
+      },
+      "block_order": ["menu_1", "menu_2", "menu_3", "menu_4"]
+    }
+  },
+  "order": ["header"]
+}

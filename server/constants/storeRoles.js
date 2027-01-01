@@ -1,0 +1,15 @@
+module.exports = Object.freeze([
+  { id: "app-developer", name: "App developer", category: "Organization" },
+  { id: "cashier", name: "Cashier", category: "Point of Sale" },
+  { id: "customer-support", name: "Customer support", category: "Store" },
+  { id: "marketer", name: "Marketer", category: "Store" },
+  { id: "merchandiser", name: "Merchandiser", category: "Store" },
+  { id: "online-store-editor", name: "Online store editor", category: "Store" },
+  { id: "administrator", name: "Administrator", category: "Organization" },
+  { id: "pos-administrator", name: "POS administrator", category: "Organization" },
+  { id: "pos-full-permissions", name: "POS full permissions", category: "Point of Sale" },
+  { id: "pos-device-setup", name: "POS device setup", category: "Point of Sale" },
+  { id: "pos-user-administrator", name: "POS user administrator", category: "Point of Sale" },
+  { id: "sales-associate", name: "Sales associate", category: "Point of Sale" },
+  { id: "store-manager", name: "Store manager", category: "Point of Sale" },
+]);

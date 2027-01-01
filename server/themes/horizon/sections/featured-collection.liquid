@@ -1,0 +1,55 @@
+{% assign demo_titles = "Michael Shaggy Wool Cardigan|Sofia Lightweight Turtleneck Top|Mohair Shaggy Knit|Striped Waffle LS Tee|Denim Jacket|Leah Cashmere Zip Sweater|Jahmad Long Sleeve Polo|Mole Yarn Stripe Skipper Knit" | split: "|" %}
+{% assign demo_prices = "$290.00|$94.00|$236.00|$77.00|$239.00|$217.00|$217.00|$210.00" | split: "|" %}
+{% assign demo_images = "product-1.jpg|product-2.jpg|product-3.jpg|product-4.jpg|product-5.jpg|product-6.jpg|product-7.jpg|product-8.jpg" | split: "|" %}
+{% assign real_count = products.featured | size %}
+
+<section class="horizon-products">
+  <div class="horizon-products__heading">
+    <h2>{{ section.settings.title }}</h2>
+    <a href="/collections/all">View all</a>
+  </div>
+  <div class="horizon-products__grid">
+    {% if section.settings.show_demo_products or real_count == 0 %}
+      {% for title in demo_titles limit: section.settings.products_to_show %}
+        {% assign i = forloop.index0 %}
+        <a class="horizon-product" href="/collections/all">
+          <div class="horizon-product__image">
+            <img src="{{ demo_images[i] | asset_url }}" alt="{{ title | escape }}" loading="lazy">
+          </div>
+          <div class="horizon-product__details">
+            <span>{{ title }}</span>
+            <span>{{ demo_prices[i] }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    {% else %}
+      {% for product in products.featured limit: section.settings.products_to_show %}
+        <a class="horizon-product" href="{{ product.url }}">
+          <div class="horizon-product__image">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image.src }}" alt="{{ product.title | escape }}" loading="lazy">
+            {% else %}
+              <img src="{{ 'product-placeholder.svg' | asset_url }}" alt="" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="horizon-product__details">
+            <span>{{ product.title }}</span>
+            <span>{{ product.price | money }}</span>
+          </div>
+        </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Featured products" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 12, "step": 4, "default": 8 },
+    { "type": "checkbox", "id": "show_demo_products", "label": "Show Horizon demo products (uncheck to show your own products)", "default": true }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

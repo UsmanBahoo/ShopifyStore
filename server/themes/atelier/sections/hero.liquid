@@ -1,0 +1,15 @@
+<section class="atelier-hero" style="--hero-height: {{ section.settings.height }}px">
+  <img class="atelier-hero__art" src="{{ 'atelier-hero.jpg' | asset_url }}" alt="" aria-hidden="true">
+  <h1>{{ section.settings.heading }}</h1>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "The Elements of Style" },
+    { "type": "range", "id": "height", "label": "Banner height", "min": 360, "max": 900, "step": 20, "default": 720 }
+  ],
+  "presets": [ { "name": "Hero" } ]
+}
+{% endschema %}

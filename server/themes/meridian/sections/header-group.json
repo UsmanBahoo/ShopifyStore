@@ -1,0 +1,17 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {},
+      "blocks": {
+        "menu_1": { "type": "menu_link", "settings": { "label": "Home", "url": "/" } },
+        "menu_2": { "type": "menu_link", "settings": { "label": "All products", "url": "/products" } },
+        "menu_3": { "type": "menu_link", "settings": { "label": "Blog", "url": "/blogs" } }
+      },
+      "block_order": ["menu_1", "menu_2", "menu_3"]
+    }
+  },
+  "order": ["header"]
+}

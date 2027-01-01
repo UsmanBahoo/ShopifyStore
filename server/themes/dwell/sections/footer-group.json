@@ -1,0 +1,17 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_name": "Dwell",
+        "show_newsletter": true,
+        "news_label": "NEWSLETTER"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

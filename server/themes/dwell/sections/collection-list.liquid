@@ -1,0 +1,65 @@
+<section class="dwell-collections">
+  <div class="dwell-head"><div><p class="dwell-eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div class="dwell-collections__grid">
+    <a class="dwell-tile dwell-tile--1" href="/collections/all"><img src="{{ 'dwell-bedding.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_1 }}</span></a>
+    <a class="dwell-tile dwell-tile--2" href="/collections/all"><img src="{{ 'dwell-bath.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_2 }}</span></a>
+    <a class="dwell-tile dwell-tile--3" href="/collections/all"><img src="{{ 'dwell-decor.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_3 }}</span></a>
+    <a class="dwell-tile dwell-tile--4" href="/collections/all"><img src="{{ 'dwell-mattress.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_4 }}</span></a>
+    <a class="dwell-tile dwell-tile--5" href="/collections/all"><img src="{{ 'dwell-quilts.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_5 }}</span></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "SHOP BY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Tile 1 label",
+      "default": "BEDDING"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Tile 2 label",
+      "default": "BATH"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Tile 3 label",
+      "default": "DECOR"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Tile 4 label",
+      "default": "MATTRESS"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Tile 5 label",
+      "default": "QUILTS & COMFORTERS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list"
+    }
+  ]
+}
+{% endschema %}

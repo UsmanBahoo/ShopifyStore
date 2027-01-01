@@ -1,0 +1,90 @@
+<section class="horizon-image-text horizon-image-text--{{ section.settings.layout }}">
+  <div class="horizon-image-text__media">
+    {% if section.settings.image != blank %}
+      <img src="{{ section.settings.image | image_url }}" alt="">
+    {% else %}
+      <img src="{{ 'horizon-landscape.svg' | asset_url }}" alt="">
+    {% endif %}
+  </div>
+  <div class="horizon-image-text__content">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'heading' %}
+          <h2>{{ block.settings.text }}</h2>
+        {% when 'text' %}
+          <p>{{ block.settings.text }}</p>
+        {% when 'button' %}
+          {% if block.settings.label != blank %}
+            <a class="horizon-button" href="{{ block.settings.link }}">
+              {{ block.settings.label }}
+            </a>
+          {% endif %}
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image position",
+      "default": "image-first",
+      "options": [
+        { "value": "image-first", "label": "Image first" },
+        { "value": "text-first", "label": "Text first" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Heading", "default": "Image with text" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Pair an image with text to tell your brand story."
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Learn more" },
+        { "type": "url", "id": "link", "label": "Link", "default": "/pages/about" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Image with text",
+      "blocks": [
+        { "type": "heading", "settings": { "text": "Made with care" } },
+        {
+          "type": "text",
+          "settings": { "text": "Pair an image with text to tell your brand story." }
+        },
+        {
+          "type": "button",
+          "settings": { "label": "Learn more", "link": "/pages/about" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

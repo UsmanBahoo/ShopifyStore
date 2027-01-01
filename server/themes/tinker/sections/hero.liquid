@@ -1,0 +1,51 @@
+<section class="tinker-hero" style="--hero-height: {{ section.settings.height }}px">
+  <img class="tinker-hero__art" src="{{ 'tinker-hero.jpg' | asset_url }}" alt="" aria-hidden="true">
+  <div class="tinker-hero__shade"></div>
+  <div class="tinker-hero__content">
+    <div class="tinker-hero__title">
+      <p class="tinker-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+    </div>
+    <p class="tinker-hero__text">{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "Introducing"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Newest Arrivals"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Bring order to the chaos. When all your tech essentials have a dedicated spot on your desk, you don’t have to waste any time searching for them."
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Banner height",
+      "min": 360,
+      "max": 760,
+      "step": 20,
+      "default": 620
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

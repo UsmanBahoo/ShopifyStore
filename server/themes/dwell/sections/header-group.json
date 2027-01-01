@@ -1,0 +1,31 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "SHOP THE BEDROOM EVENT - ON NOW!",
+        "background": "#7d5449"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_text": "Dwell"
+      },
+      "blocks": {
+        "menu_1": { "type": "menu_link", "settings": { "label": "Bedding", "url": "/collections/all" } },
+        "menu_2": { "type": "menu_link", "settings": { "label": "Bath", "url": "/collections/all" } },
+        "menu_3": { "type": "menu_link", "settings": { "label": "Decor", "url": "/collections/all" } },
+        "menu_4": { "type": "menu_link", "settings": { "label": "Sale", "url": "/collections/all" } },
+        "menu_5": { "type": "menu_link", "settings": { "label": "Inspiration", "url": "/blogs/news" } }
+      },
+      "block_order": ["menu_1", "menu_2", "menu_3", "menu_4", "menu_5"]
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

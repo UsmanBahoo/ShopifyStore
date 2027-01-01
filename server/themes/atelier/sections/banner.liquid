@@ -1,0 +1,18 @@
+<section class="atelier-banner">
+  <img src="{{ 'atelier-banner.jpg' | asset_url }}" alt="" loading="lazy">
+  <div class="atelier-banner__shade"></div>
+  <h2>{{ section.settings.heading }}</h2>
+  {% if section.settings.link_label != blank %}<a href="{{ section.settings.link }}">{{ section.settings.link_label }}</a>{% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Banner",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Premium materials and hand-selected finishing touches" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore our process" },
+    { "type": "url", "id": "link", "label": "Link", "default": "/pages/about" }
+  ],
+  "presets": [ { "name": "Banner" } ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "collections": { "type": "collection-list", "settings": {} },
+    "feature": { "type": "product-feature", "settings": {} },
+    "products": { "type": "featured-collection", "settings": { "show_demo_products": true } },
+    "banner": { "type": "banner", "settings": {} },
+    "size": { "type": "size-guide", "settings": {} }
+  },
+  "order": ["hero", "collections", "feature", "products", "banner", "size"]
+}

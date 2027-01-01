@@ -1,0 +1,52 @@
+<section class="tinker-collections">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="tinker-collections__grid">
+    <a class="tinker-tile tinker-tile--1" href="/collections/all"><img src="{{ 'tinker-chargers.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_1 }}</span></a>
+    <a class="tinker-tile tinker-tile--2" href="/collections/all"><img src="{{ 'tinker-organizers.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_2 }}</span></a>
+    <a class="tinker-tile tinker-tile--3" href="/collections/all"><img src="{{ 'tinker-bestsellers.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_3 }}</span></a>
+    <a class="tinker-tile tinker-tile--4" href="/collections/all"><img src="{{ 'tinker-decor.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_4 }}</span></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Collection"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Tile 1 label",
+      "default": "Chargers"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Tile 2 label",
+      "default": "Organizers"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Tile 3 label",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Tile 4 label",
+      "default": "Decor"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list"
+    }
+  ]
+}
+{% endschema %}

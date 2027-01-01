@@ -1,0 +1,25 @@
+<footer class="atelier-footer">
+  <div class="atelier-footer__inner">
+    <div class="atelier-footer__col"><h3>Shop</h3><a href="/collections/all">New this season</a><a href="/collections/all">Accessories</a><a href="/collections/all">All bags</a><a href="/collections/all">Gifts</a></div>
+    <div class="atelier-footer__col"><h3>Learn</h3><a href="/pages/shipping">Shipping</a><a href="/pages/returns">Returns</a><a href="/blogs/news">Blog</a><a href="/pages/about">About us</a></div>
+    <div class="atelier-footer__col"><h3>Connect</h3><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="/pages/contact">Contact us</a></div>
+    <div class="atelier-footer__col atelier-footer__news">
+      <h3>{{ section.settings.news_heading }}</h3>
+      <form action="#" method="post" onsubmit="return false">
+        <input type="email" name="contact[email]" placeholder="Email address" aria-label="Email address" autocomplete="email">
+        <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+      </form>
+    </div>
+  </div>
+  <div class="atelier-footer__mark" aria-hidden="true">{{ section.settings.brand_name | upcase }}</div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Store name", "default": "Atelier" },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "Sign up for our newsletter" }
+  ]
+}
+{% endschema %}

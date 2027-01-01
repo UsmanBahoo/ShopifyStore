@@ -1,0 +1,60 @@
+<section class="dwell-best" style="background: {{ section.settings.background.hex }}">
+  <div class="dwell-best__text">
+    <p class="dwell-best__eyebrow">{{ section.settings.eyebrow }}</p>
+    <div>
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.text }}</p>
+    </div>
+    <a href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+  </div>
+  <div class="dwell-best__image"><img src="{{ 'dwell-bestseller.jpg' | asset_url }}" alt="{{ section.settings.title | escape }}" loading="lazy"></div>
+</section>
+
+{% schema %}
+{
+  "name": "Bestseller",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "OUR BESTSELLING PRODUCT"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The Ultimate Set"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Made with care and unconditionally loved by our customers, this signature bestseller exceeds all expectations."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#7d5449"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bestseller"
+    }
+  ]
+}
+{% endschema %}

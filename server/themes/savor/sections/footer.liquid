@@ -1,0 +1,25 @@
+<footer class="savor-footer">
+  <div class="savor-footer__inner">
+    <div class="savor-footer__col"><h3>Shop</h3><a href="/collections/all">Barbecue</a><a href="/collections/all">Dipping</a><a href="/collections/all">Gifts</a><a href="/collections/all">Merch</a></div>
+    <div class="savor-footer__col"><h3>Ask</h3><a href="/pages/shipping">Shipping</a><a href="/pages/returns">Returns</a><a href="/pages/faq">FAQ</a><a href="/pages/about">About us</a></div>
+    <div class="savor-footer__col"><h3>Connect</h3><a href="/pages/contact">Contact us</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a></div>
+    <div class="savor-footer__col savor-footer__news">
+      <h3>{{ section.settings.news_heading }}</h3>
+      <form action="#" method="post" onsubmit="return false">
+        <input type="email" name="contact[email]" placeholder="Email address" aria-label="Email address" autocomplete="email">
+        <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></button>
+      </form>
+    </div>
+  </div>
+  <small class="savor-footer__copy">&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name }}, Powered by Shopify</small>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "text", "id": "brand_name", "label": "Store name", "default": "Savor" },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "We send tasty emails" }
+  ]
+}
+{% endschema %}

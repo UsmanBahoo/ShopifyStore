@@ -1,0 +1,18 @@
+<section class="savor-story">
+  <div class="savor-story__media"><img src="{{ 'savor-story.jpg' | asset_url }}" alt="" loading="lazy"></div>
+  <div class="savor-story__text">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A family tradition of bold, fresh flavor" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Food has the power to connect generations – whether it’s learning grandma’s recipes and trying to make them just like her or the intense memories triggered by the flavors and aromas of our childhood." }
+  ],
+  "presets": [ { "name": "Story" } ]
+}
+{% endschema %}
