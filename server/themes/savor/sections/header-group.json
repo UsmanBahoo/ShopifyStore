@@ -1,0 +1,19 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_text": "SAVOR"
+      },
+      "blocks": {
+        "menu_1": { "type": "menu_link", "settings": { "label": "Shop", "url": "/collections/all" } },
+        "menu_2": { "type": "menu_link", "settings": { "label": "About", "url": "/pages/about" } },
+        "menu_3": { "type": "menu_link", "settings": { "label": "Recipes", "url": "/blogs/news" } }
+      },
+      "block_order": ["menu_1", "menu_2", "menu_3"]
+    }
+  },
+  "order": ["header"]
+}

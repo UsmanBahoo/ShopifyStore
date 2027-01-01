@@ -1,0 +1,56 @@
+{% assign demo_titles = "Brushed Cotton Duvet Cover|Vintage Linen Bed Blanket|Cotton Mattress Protector|Linen Pillowcase Set|Vintage Linen Euro Pillow Cover" | split: "|" %}
+{% assign demo_prices = "$310.00|$489.00|$140.00|$119.00|$139.00" | split: "|" %}
+{% assign demo_images = "dwell-product-1.jpg|dwell-product-2.jpg|dwell-product-3.jpg|dwell-product-4.jpg|dwell-product-5.jpg" | split: "|" %}
+{% assign real_count = products.featured | size %}
+<section class="dwell-products">
+  <div class="dwell-products__row">
+    {% if section.settings.show_demo_products or real_count == 0 %}
+      {% for title in demo_titles %}
+        {% assign i = forloop.index0 %}
+        <a class="dwell-product" href="/collections/all">
+          <div class="dwell-product__image"><img src="{{ demo_images[i] | asset_url }}" alt="{{ title | escape }}" loading="lazy"></div>
+          <span class="dwell-product__title">{{ title }}</span>
+          <span class="dwell-product__price">{{ demo_prices[i] }}</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      {% for product in products.featured limit: section.settings.products_to_show %}
+        <a class="dwell-product" href="{{ product.url }}">
+          <div class="dwell-product__image">
+            {% if product.featured_image %}<img src="{{ product.featured_image.src }}" alt="{{ product.title | escape }}" loading="lazy">{% else %}<img src="{{ 'dwell-product-1.jpg' | asset_url }}" alt="" loading="lazy">{% endif %}
+          </div>
+          <span class="dwell-product__title">{{ product.title }}</span>
+          <span class="dwell-product__price">{{ product.price | money }}</span>
+        </a>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show (your own products)",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_demo_products",
+      "label": "Show Dwell demo products (uncheck to show your own products)",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

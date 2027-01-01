@@ -1,0 +1,37 @@
+{% assign demo_titles = "The Original|Sweet Pineapple|Roasted Garlic|Hella Hot|Original|Sweet & Spicy" | split: "|" %}
+{% assign demo_texts = "Bold, fresh and filled with umami flavor|The perfect hit of tropical brightness|Made for the garlic obsessed|Your tastebuds will rejoice—they will also cry|Creamy, Savory, and Umami Flavor|Creamy, Savory, and Umami with a Kick" | split: "|" %}
+{% assign demo_prices = "$9.49 CAD|$9.49 CAD|$9.49 CAD|$9.49 CAD|$9.99 CAD|$9.99 CAD" | split: "|" %}
+{% assign demo_images = "savor-product-1.jpg|savor-product-2.jpg|savor-product-3.jpg|savor-product-4.jpg|savor-product-5.jpg|savor-product-6.jpg" | split: "|" %}
+{% assign real_count = products.featured | size %}
+<section class="savor-products">
+  {% if section.settings.show_demo_products or real_count == 0 %}
+    {% for title in demo_titles %}
+      {% assign i = forloop.index0 %}
+      <a class="savor-product" href="/collections/all">
+        <div class="savor-product__image"><img src="{{ demo_images[i] | asset_url }}" alt="{{ title | escape }}" loading="lazy"></div>
+        <div class="savor-product__row"><span class="savor-product__title">{{ title }}</span><span class="savor-product__price">{{ demo_prices[i] }}</span></div>
+        <span class="savor-product__text">{{ demo_texts[i] }}</span>
+      </a>
+    {% endfor %}
+  {% else %}
+    {% for product in products.featured limit: section.settings.products_to_show %}
+      <a class="savor-product" href="{{ product.url }}">
+        <div class="savor-product__image">
+          {% if product.featured_image %}<img src="{{ product.featured_image.src }}" alt="{{ product.title | escape }}" loading="lazy">{% else %}<img src="{{ 'savor-product-1.jpg' | asset_url }}" alt="" loading="lazy">{% endif %}
+        </div>
+        <div class="savor-product__row"><span class="savor-product__title">{{ product.title }}</span><span class="savor-product__price">{{ product.price | money }}</span></div>
+      </a>
+    {% endfor %}
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    { "type": "range", "id": "products_to_show", "label": "Products to show (your own products)", "min": 3, "max": 12, "step": 3, "default": 6 },
+    { "type": "checkbox", "id": "show_demo_products", "label": "Show Savor demo products (uncheck to show your own products)", "default": true }
+  ],
+  "presets": [ { "name": "Featured products" } ]
+}
+{% endschema %}

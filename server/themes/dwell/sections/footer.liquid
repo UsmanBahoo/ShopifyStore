@@ -1,0 +1,47 @@
+<footer class="dwell-footer">
+  {% if section.settings.show_newsletter %}
+  <div class="dwell-news">
+    <div class="dwell-news__inner">
+      <p class="dwell-eyebrow">{{ section.settings.news_label }}</p>
+      <form class="dwell-news__form" action="#" method="post" onsubmit="return false">
+        <input type="email" name="contact[email]" placeholder="Email address" aria-label="Email address" autocomplete="email">
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+  <div class="dwell-footer__main">
+    <div class="dwell-footer__inner">
+      <nav aria-label="Footer menu">
+        <a href="/collections/all">Bedding</a><a href="/collections/all">Bath</a><a href="/collections/all">Decor</a><a href="/pages/contact">Contact</a><a href="/pages/policies">Policies</a>
+      </nav>
+      <small>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name }}, Powered by Shopify</small>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Store name",
+      "default": "Dwell"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "news_label",
+      "label": "Newsletter label",
+      "default": "NEWSLETTER"
+    }
+  ]
+}
+{% endschema %}

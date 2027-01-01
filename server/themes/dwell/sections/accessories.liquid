@@ -1,0 +1,65 @@
+<section class="dwell-accessories">
+  <div class="dwell-head"><div><p class="dwell-eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+  <div class="dwell-accessories__row">
+    <a href="/collections/all"><img src="{{ 'dwell-acc-robes.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_1 }}</span></a>
+    <a href="/collections/all"><img src="{{ 'dwell-acc-slippers.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_2 }}</span></a>
+    <a href="/collections/all"><img src="{{ 'dwell-acc-throws.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_3 }}</span></a>
+    <a href="/collections/all"><img src="{{ 'dwell-acc-candles.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_4 }}</span></a>
+    <a href="/collections/all"><img src="{{ 'dwell-acc-bath-mats.jpg' | asset_url }}" alt="" loading="lazy"><span>{{ section.settings.label_5 }}</span></a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Accessories",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "COMPLETE YOUR HOME WITH"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Accessories"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Item 1",
+      "default": "ROBES"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Item 2",
+      "default": "SLIPPERS"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Item 3",
+      "default": "THROWS"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Item 4",
+      "default": "CANDLES"
+    },
+    {
+      "type": "text",
+      "id": "label_5",
+      "label": "Item 5",
+      "default": "BATH MATS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Accessories"
+    }
+  ]
+}
+{% endschema %}

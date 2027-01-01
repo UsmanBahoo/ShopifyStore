@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "products": { "type": "featured-collection", "settings": { "show_demo_products": true } },
+    "story": { "type": "story", "settings": {} }
+  },
+  "order": ["hero", "products", "story"]
+}

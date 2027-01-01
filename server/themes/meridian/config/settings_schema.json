@@ -1,0 +1,27 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Meridian",
+    "theme_version": "1.0.0",
+    "theme_author": "Your Team",
+    "theme_documentation_url": "#",
+    "theme_support_url": "#"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "default": "#5e8e3e"
+      }
+    ]
+  }
+]

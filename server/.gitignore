@@ -1,0 +1,7 @@
+.env
+node_modules/
+
+# WhatsApp login session (private)
+.wwebjs_auth/
+.wwebjs_cache/
+.baileys_auth/

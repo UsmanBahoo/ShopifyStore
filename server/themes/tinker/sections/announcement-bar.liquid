@@ -1,0 +1,21 @@
+<div class="tinker-announcement" style="background: {{ section.settings.background.hex }}">{{ section.settings.text }}</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement",
+      "default": "Uplevel your office with new decor"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#fdc656"
+    }
+  ]
+}
+{% endschema %}

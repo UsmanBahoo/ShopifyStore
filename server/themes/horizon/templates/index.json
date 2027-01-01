@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "New arrivals",
+        "button_label": "Shop now",
+        "button_link": "/collections/all",
+        "height": 520
+      },
+      "blocks": {
+        "block_1": {
+          "type": "heading",
+          "settings": {
+            "text": "New arrivals"
+          }
+        },
+        "block_2": {
+          "type": "button",
+          "settings": {
+            "label": "Shop now",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "block_1",
+        "block_2"
+      ]
+    },
+    "products": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Featured products",
+        "products_to_show": 8,
+        "show_demo_products": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "products"
+  ]
+}

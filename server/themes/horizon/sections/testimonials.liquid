@@ -1,0 +1,67 @@
+<section class="horizon-testimonials">
+  {% if section.settings.heading != blank %}
+    <h2>{{ section.settings.heading }}</h2>
+  {% endif %}
+  <div class="horizon-testimonials__grid">
+    {% for block in section.blocks %}
+      <figure class="horizon-testimonials__item">
+        <blockquote>“{{ block.settings.quote }}”</blockquote>
+        <figcaption>
+          <strong>{{ block.settings.author }}</strong>
+          {% if block.settings.detail != blank %}
+            <span>{{ block.settings.detail }}</span>
+          {% endif %}
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What our customers say" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Beautiful quality and thoughtful details. I'll definitely shop here again."
+        },
+        { "type": "text", "id": "author", "label": "Name", "default": "Happy customer" },
+        { "type": "text", "id": "detail", "label": "Details", "default": "Verified buyer" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Beautiful quality and thoughtful details.",
+            "author": "Alex",
+            "detail": "Verified buyer"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My new favorite shop for everyday essentials.",
+            "author": "Jamie",
+            "detail": "Verified buyer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

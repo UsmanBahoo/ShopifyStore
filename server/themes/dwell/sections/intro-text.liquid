@@ -1,0 +1,35 @@
+<section class="dwell-intro">
+  <p>{{ section.settings.text }}</p>
+  {% if section.settings.link_label != blank %}<a href="{{ section.settings.link }}">{{ section.settings.link_label }}</a>{% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Intro text",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "From curated essentials to thoughtfully edited statement pieces, create the foundation for a timeless home with heirloom-quality goods."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "LEARN MORE"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link",
+      "default": "/pages/about"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Intro text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+<section class="atelier-collections">
+  <ul class="atelier-collections__list">
+    <li class="is-active"><a href="/collections/all">{{ section.settings.name_one }}<sup>{{ section.settings.count_one }}</sup></a></li>
+    <li><a href="/collections/all">{{ section.settings.name_two }}<sup>{{ section.settings.count_two }}</sup></a></li>
+    <li><a href="/collections/all">{{ section.settings.name_three }}<sup>{{ section.settings.count_three }}</sup></a></li>
+    <li><a href="/collections/all">{{ section.settings.name_four }}<sup>{{ section.settings.count_four }}</sup></a></li>
+  </ul>
+  <div class="atelier-collections__image"><img src="{{ 'atelier-collection.jpg' | asset_url }}" alt="" loading="lazy"></div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    { "type": "text", "id": "name_one", "label": "Collection 1", "default": "Shoulder Bags" },
+    { "type": "text", "id": "count_one", "label": "Count 1", "default": "12" },
+    { "type": "text", "id": "name_two", "label": "Collection 2", "default": "Tote bags" },
+    { "type": "text", "id": "count_two", "label": "Count 2", "default": "17" },
+    { "type": "text", "id": "name_three", "label": "Collection 3", "default": "Crossbody Bags" },
+    { "type": "text", "id": "count_three", "label": "Count 3", "default": "12" },
+    { "type": "text", "id": "name_four", "label": "Collection 4", "default": "Clutches & Pouches" },
+    { "type": "text", "id": "count_four", "label": "Count 4", "default": "6" }
+  ],
+  "presets": [ { "name": "Collection list" } ]
+}
+{% endschema %}

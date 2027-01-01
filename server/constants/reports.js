@@ -1,0 +1,32 @@
+const reports = [
+  ["Sessions by location", "Acquisition", "sessions"],
+  ["Sessions by referrer", "Acquisition", "sessions"],
+  ["Sessions by social referrer", "Acquisition", "sessions"],
+  ["Sessions over time", "Acquisition", "sessions"],
+  ["Visitors over time", "Acquisition", "sessions"],
+  ["Visitors right now", "Acquisition", "sessions"],
+  ["Bounce rate over time", "Behavior", "sessions"],
+  ["Checkout conversion rate over time", "Behavior", "sessions"],
+  ["Conversion rate breakdown", "Behavior", "sessions"],
+  ["Conversion rate over time", "Behavior", "sessions"],
+  ["Customer behavior", "Behavior", "orders"],
+  ["Product recommendation conversions over time", "Behavior", "sessions"],
+  ["Product recommendations with low engagement", "Behavior", "sessions"],
+  ["Search conversions over time", "Behavior", "sessions"],
+  ["Searches by search query", "Behavior", "search"],
+  ["Searches with no clicks", "Behavior", "search"],
+  ["Searches with no results", "Behavior", "search"],
+  ["Sessions by device type", "Behavior", "sessions"],
+  ["Sessions by landing page", "Behavior", "sessions"],
+  ["Shop Campaign ROAS", "Behavior", "ad-spend"],
+].map(([name, category, dataSource], index) => ({
+  id: `standard-${index + 1}`,
+  name,
+  category,
+  createdBy: "Shopify",
+  lastViewedAt: null,
+  dataAvailable: dataSource === "orders",
+  dataSource,
+}));
+
+module.exports = reports;

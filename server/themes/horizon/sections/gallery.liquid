@@ -1,0 +1,55 @@
+<section class="horizon-gallery">
+  {% if section.settings.heading != blank %}
+    <h2>{{ section.settings.heading }}</h2>
+  {% endif %}
+  <div class="horizon-gallery__grid">
+    {% for block in section.blocks %}
+      {% if block.settings.image != blank %}
+        <a
+          class="horizon-gallery__item"
+          href="{{ block.settings.link | default: '#' }}"
+        >
+          <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.caption | escape }}">
+          {% if block.settings.caption != blank %}
+            <span>{{ block.settings.caption }}</span>
+          {% endif %}
+        </a>
+      {% else %}
+        <div class="horizon-gallery__placeholder">
+          <img src="{{ 'product-placeholder.svg' | asset_url }}" alt="">
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gallery",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Gallery" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Gallery",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

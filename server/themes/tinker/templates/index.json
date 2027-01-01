@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "workspace": {
+      "type": "image-with-text",
+      "settings": {}
+    },
+    "collections": {
+      "type": "collection-list",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "workspace",
+    "collections"
+  ]
+}

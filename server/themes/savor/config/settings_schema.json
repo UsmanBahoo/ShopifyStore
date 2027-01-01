@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent color",
+        "default": "#b4061c"
+      }
+    ]
+  }
+]

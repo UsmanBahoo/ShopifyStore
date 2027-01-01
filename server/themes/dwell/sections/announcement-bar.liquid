@@ -1,0 +1,21 @@
+<div class="dwell-announcement" style="background: {{ section.settings.background.hex }}">{{ section.settings.text }}</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement",
+      "default": "SHOP THE BEDROOM EVENT - ON NOW!"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#7d5449"
+    }
+  ]
+}
+{% endschema %}

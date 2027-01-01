@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "intro": {
+      "type": "intro-text",
+      "settings": {}
+    },
+    "products": {
+      "type": "featured-collection",
+      "settings": {
+        "show_demo_products": true
+      }
+    },
+    "look": {
+      "type": "shop-the-look",
+      "settings": {}
+    },
+    "collections": {
+      "type": "collection-list",
+      "settings": {}
+    },
+    "accessories": {
+      "type": "accessories",
+      "settings": {}
+    },
+    "best": {
+      "type": "bestseller",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "products",
+    "look",
+    "collections",
+    "accessories",
+    "best"
+  ]
+}

@@ -1,0 +1,96 @@
+<section
+  class="horizon-hero horizon-hero--image"
+  style="--hero-height: {{ section.settings.height }}px"
+>
+  {% if section.settings.image != blank %}
+    <img class="horizon-hero__art" src="{{ section.settings.image | image_url }}" alt="">
+  {% else %}
+    <img class="horizon-hero__art" src="{{ 'horizon-landscape.svg' | asset_url }}" alt="">
+  {% endif %}
+  <div class="horizon-hero__shade"></div>
+  <div class="horizon-hero__content">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'heading' %}
+          <h1>{{ block.settings.text }}</h1>
+        {% when 'text' %}
+          <p>{{ block.settings.text }}</p>
+        {% when 'button' %}
+          {% if block.settings.label != blank %}
+            <a class="horizon-button" href="{{ block.settings.link }}">
+              {{ block.settings.label }}
+            </a>
+          {% endif %}
+      {% endcase %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text overlay",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Section height",
+      "min": 280,
+      "max": 700,
+      "step": 20,
+      "default": 440
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Heading",
+          "default": "Image with text overlay"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Use overlay text to tell your brand story."
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link", "default": "/collections/all" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Image with text overlay",
+      "blocks": [
+        { "type": "heading", "settings": { "text": "Image with text overlay" } },
+        {
+          "type": "text",
+          "settings": { "text": "Use overlay text to tell your brand story." }
+        },
+        {
+          "type": "button",
+          "settings": { "label": "Shop now", "link": "/collections/all" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+<section class="atelier-feature">
+  <div class="atelier-feature__media"><img src="{{ 'atelier-feature.jpg' | asset_url }}" alt="" loading="lazy"></div>
+  <a class="atelier-feature__product" href="/collections/all">
+    <div class="atelier-feature__row"><span>{{ section.settings.title }}</span><span>{{ section.settings.price }}</span></div>
+    <img src="{{ 'atelier-feature-bag.jpg' | asset_url }}" alt="{{ section.settings.title | escape }}" loading="lazy">
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "Featured product",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Product name", "default": "MINI ISLA - SUEDE CARAMEL" },
+    { "type": "text", "id": "price", "label": "Price", "default": "$525.00" }
+  ],
+  "presets": [ { "name": "Featured product" } ]
+}
+{% endschema %}
